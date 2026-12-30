@@ -4,7 +4,8 @@ WeddingVault is an Expo + React Native app written in TypeScript. This starter
 includes a mobile-first wedding dashboard, checklist, guest list, budget view,
 settings screen, and Expo Router navigation. The visible records are sample
 data; authentication, API calls, persistence, and backend synchronization are
-not connected yet.
+not connected to the mobile app yet. A separate FastAPI service is in
+`../backend/`.
 
 ## Requirements
 

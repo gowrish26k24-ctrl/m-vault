@@ -1,10 +1,8 @@
 # WeddingVault mobile app
 
-WeddingVault is an Expo + React Native app written in TypeScript. This starter
-includes a mobile-first wedding dashboard, checklist, guest list, budget view,
-settings screen, and Expo Router navigation. The visible records are sample
-data; authentication, API calls, persistence, and backend synchronization are
-not connected to the mobile app yet. A separate FastAPI service is in
+WeddingVault is an Expo + React Native app written in TypeScript. This app includes a mobile-first wedding dashboard, checklist, guest list,
+budget view, settings screen, and Expo Router navigation. Wedding planning
+records are currently sample data; a separate FastAPI service is in
 `../backend/`.
 
 ## Requirements
@@ -17,9 +15,19 @@ not connected to the mobile app yet. A separate FastAPI service is in
 
 ```powershell
 npm install
+Copy-Item .env.example .env
 npm run start
 npm run android
 ```
+
+Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in
+`.env` using the values from your Supabase project's API settings, then restart
+Expo. These are client-side values; never use a Supabase service-role key in
+the app. Email/password registration and login use Supabase Auth, and native
+sessions persist between launches. If email confirmation is enabled in the
+Supabase Auth settings, new users must confirm their email before signing in.
+Apply the SQL migration in the repository's `supabase/migrations/` directory
+to create the corresponding database tables and RLS policies.
 
 `npm run android:prebuild` generates the native Android project through Expo
 Continuous Native Generation. Native project files are generated output; make

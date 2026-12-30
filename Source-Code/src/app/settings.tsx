@@ -1,24 +1,53 @@
 import { useState } from 'react';
-import { router } from 'expo-router';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { Panel } from '@/components/ui/Panel';
 import { colors, spacing } from '@/constants/theme';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { supabase } from '@/lib/supabase';
 
 export default function SettingsScreen() {
   const [remindersEnabled, setRemindersEnabled] = useState(true);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
+  const { user } = useAuth();
+  const displayName =
+    typeof user?.user_metadata.display_name === 'string'
+      ? user.user_metadata.display_name
+      : user?.email ?? 'WeddingVault member';
+  const initials = displayName
+    .split(/[\s@.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
+  async function signOut() {
+    setIsSigningOut(true);
+    setSignOutError(null);
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) setSignOutError(error.message);
+    } catch (error) {
+      setSignOutError(
+        error instanceof Error ? error.message : 'Unable to sign out. Please try again.',
+      );
+    } finally {
+      setIsSigningOut(false);
+    }
+  }
 
   return (
     <Screen>
       <ScreenHeader title="Settings" showSettings={false} />
       <Panel>
         <View style={styles.profile}>
-          <View style={styles.avatar}><Text style={styles.avatarText}>MJ</Text></View>
+          <View style={styles.avatar}><Text style={styles.avatarText}>{initials}</Text></View>
           <View style={styles.profileCopy}>
-            <Text style={styles.name}>Maya Jordan</Text>
-            <Text style={styles.email}>Wedding workspace owner</Text>
+            <Text style={styles.name}>{displayName}</Text>
+            <Text style={styles.email}>{user?.email}</Text>
           </View>
         </View>
       </Panel>
@@ -43,11 +72,22 @@ export default function SettingsScreen() {
         <SettingRow label="Collaborators" detail="Manage planner access" />
         <SettingRow label="Privacy & data" detail="Your information stays private" />
       </Panel>
+      {signOutError ? (
+        <Text accessibilityRole="alert" style={styles.error}>{signOutError}</Text>
+      ) : null}
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.back()}
-        style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
-        <Text style={styles.backText}>Back to your wedding</Text>
+        disabled={isSigningOut}
+        onPress={signOut}
+        style={({ pressed }) => [
+          styles.backButton,
+          (pressed || isSigningOut) && styles.pressed,
+        ]}>
+        {isSigningOut ? (
+          <ActivityIndicator color="#FFFFFF" />
+        ) : (
+          <Text style={styles.backText}>Sign out</Text>
+        )}
       </Pressable>
       <Text style={styles.footer}>WeddingVault · Preview build</Text>
     </Screen>
@@ -149,6 +189,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     color: colors.textMuted,
     fontSize: 11,
+  },
+  error: {
+    color: '#9B2C31',
+    fontSize: 12,
+    textAlign: 'center',
   },
   pressed: {
     opacity: 0.7,

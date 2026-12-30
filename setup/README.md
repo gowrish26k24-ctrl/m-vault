@@ -1,7 +1,7 @@
 # Project Template Setup
 
-Reusable Flutter project template setup with a Copilot commit skill, a Windows
-keylogger, a changelog helper, and a ready-to-paste build prompt.
+WeddingVault project setup with an Expo React Native app, a Copilot commit
+skill, a Windows keylogger, and a changelog helper.
 
 ## Folder contract
 
@@ -10,17 +10,24 @@ keylogger, a changelog helper, and a ready-to-paste build prompt.
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
 | `.github/skills/commit/` | The single active GitHub Copilot Agent Skill, invoked as `/commit`. |
 | `setup/` | OpenCode instructions, the preserved changelog helper, keylogger source and logs. |
-| `apk/` | Release APKs copied here after `flutter build apk --release`. Generated, never hand-edited. |
-| `Source-Code/` | The Flutter application. All `flutter` commands run from inside this folder. |
+| `apk/` | Android release artifacts copied here after an Expo Android build. Generated, never hand-edited. |
+| `Source-Code/` | The Expo + React Native TypeScript application. |
 
 ## Quick start (for a new project)
 
-1. Copy the four project folders and the `.github/skills/commit/` folder into
-   the new repository.
-2. Open your AI chat, add/select an agent or model, then paste the block in
-   `PROMPT.md`, filling in **app name**, **statement** and **outcome**.
-3. Build and verify the Flutter app, copy the APK into `apk/`, and use `/commit`
-   for commit checkpoints.
+1. Install Node.js and Android Studio / Android SDK.
+2. Run `npm install` and `npm run android` from `Source-Code/`.
+3. Generate native Android files with Expo prebuild as needed; configure native
+   changes through `Source-Code/app.json` or Expo config plugins.
+4. Copy signed release artifacts into `apk/` and use `/commit` for checkpoints.
+
+## Mobile app
+
+The Expo Router app uses TypeScript and includes WeddingVault dashboard,
+planning checklist, guest list, budget, and settings screens. Starter content is
+sample data; authentication, API integration, and local/offline persistence are
+not connected yet. See `Source-Code/README.md` for the app structure and run
+commands.
 
 ## The `/commit` skill
 

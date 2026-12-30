@@ -1,15 +1,6 @@
-# apk/
+# Android build artifacts
 
-Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
-
-```powershell
-cd ..\Source-Code
-flutter build apk --release
-Copy-Item ..\Source-Code\build\app\outputs\flutter-apk\app-release.apk .\<app_name>-1.0.0.apk
-```
-
-Install on a connected phone with `adb install -r <file>.apk`, or with
-`flutter install` from `Source-Code/`.
-
-Release builds currently use the Flutter debug signing config. Configure a production
-keystore before publishing to a store.
+This folder is for release APKs produced from the Expo app in `Source-Code/`.
+Do not edit generated APKs by hand. Build and signing are not configured in this
+starter; set up an Expo/EAS Android build profile and production signing
+credentials before producing a store release.
